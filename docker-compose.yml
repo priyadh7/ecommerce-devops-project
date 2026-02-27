@@ -1,0 +1,25 @@
+version: '3'
+
+services:
+
+  user-service:
+    build: ./user-service
+
+  product-service:
+    build: ./product-service
+
+  order-service:
+    build: ./order-service
+
+  payment-service:
+    build: ./payment-service
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "5000:5000"
+    depends_on:
+      - user-service
+      - product-service
+      - order-service
+      - payment-service
